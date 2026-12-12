@@ -1,0 +1,592 @@
+/* ============================================================
+   Kawi Travel - gaya panel admin
+   Warna diatur lewat variabel di :root, ubah di sini saja.
+   Desain mulai dari layar kecil (360 px), lalu melebar.
+   ============================================================ */
+
+:root {
+    --warna-utama: #1d4ed8;
+    --warna-utama-gelap: #1e40af;
+    --warna-latar: #f3f4f6;
+    --warna-kartu: #ffffff;
+    --warna-garis: #d1d5db;
+    --warna-teks: #111827;
+    --warna-redup: #6b7280;
+    --jari-jari: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--warna-teks);
+    background: var(--warna-latar);
+}
+
+h1 {
+    font-size: 1.4rem;
+    margin: 0 0 1rem;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 .5rem;
+}
+
+a {
+    color: var(--warna-utama);
+}
+
+.teks-redup {
+    color: var(--warna-redup);
+}
+
+.teks-kanan {
+    text-align: right;
+}
+
+/* ---------- Kepala + menu ---------- */
+.topbar {
+    background: var(--warna-utama);
+    color: #fff;
+}
+
+.topbar-isi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .6rem 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.merek {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.merek span {
+    font-weight: 400;
+    opacity: .8;
+}
+
+.form-keluar {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+}
+
+.nama-pengguna {
+    font-size: .85rem;
+    opacity: .9;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: 0 1rem .5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    font-size: .95rem;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, .15);
+}
+
+.menu a.aktif {
+    background: #fff;
+    color: var(--warna-utama);
+    font-weight: 600;
+}
+
+.isi {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.footer {
+    text-align: center;
+    color: var(--warna-redup);
+    font-size: .85rem;
+    padding: 1.5rem 1rem;
+}
+
+/* ---------- Pesan kilat ---------- */
+.pesan {
+    padding: .7rem 1rem;
+    border-radius: var(--jari-jari);
+    margin-bottom: .75rem;
+    border: 1px solid;
+}
+
+.pesan-sukses {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+}
+
+.pesan-galat {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+.pesan-info {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1e3a8a;
+}
+
+/* ---------- Kartu + form ---------- */
+.kartu {
+    background: var(--warna-kartu);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--jari-jari);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.kartu form label,
+.kartu-form label {
+    display: block;
+    font-weight: 600;
+    margin: .9rem 0 .25rem;
+}
+
+.kartu form label:first-child {
+    margin-top: 0;
+}
+
+input[type=text],
+input[type=password],
+input[type=number],
+input[type=file],
+select,
+textarea {
+    width: 100%;
+    padding: .55rem .7rem;
+    font: inherit;
+    border: 1px solid var(--warna-garis);
+    border-radius: 6px;
+    background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--warna-utama);
+    outline-offset: 0;
+    border-color: var(--warna-utama);
+}
+
+textarea {
+    min-height: 9rem;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .9rem;
+}
+
+.bantuan {
+    font-size: .85rem;
+    color: var(--warna-redup);
+    margin: .25rem 0 0;
+}
+
+.baris-cek {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .6rem;
+    font-weight: 400;
+}
+
+.baris-cek input {
+    width: auto;
+}
+
+.baris-cek label {
+    margin: 0;
+    font-weight: 400;
+}
+
+/* ---------- Tombol ---------- */
+.tombol {
+    display: inline-block;
+    padding: .55rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--warna-utama);
+    border: 1px solid var(--warna-utama);
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.tombol:hover {
+    background: var(--warna-utama-gelap);
+}
+
+.tombol-kecil {
+    padding: .25rem .65rem;
+    font-size: .85rem;
+}
+
+.tombol-lebar {
+    width: 100%;
+    margin-top: 1.2rem;
+}
+
+.tombol-garis {
+    background: transparent;
+    color: inherit;
+    border-color: currentColor;
+}
+
+.tombol-garis:hover {
+    background: rgba(255, 255, 255, .15);
+}
+
+.tombol-bahaya {
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+.tombol-bahaya:hover {
+    background: #b91c1c;
+}
+
+.tombol-abu {
+    background: #fff;
+    color: var(--warna-teks);
+    border-color: var(--warna-garis);
+}
+
+.tombol-abu:hover {
+    background: #f3f4f6;
+}
+
+.aksi {
+    display: flex;
+    gap: .35rem;
+    flex-wrap: wrap;
+}
+
+.aksi form {
+    margin: 0;
+}
+
+.bar-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .75rem;
+    flex-wrap: wrap;
+}
+
+.bar-tombol {
+    display: flex;
+    gap: .5rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+}
+
+/* ---------- Tabel (bisa digeser ke samping di layar kecil) ---------- */
+.bungkus-tabel {
+    overflow-x: auto;
+    background: var(--warna-kartu);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--jari-jari);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+}
+
+th,
+td {
+    padding: .6rem .75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--warna-garis);
+    vertical-align: middle;
+}
+
+th {
+    background: #f9fafb;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.kosong {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--warna-redup);
+}
+
+.foto-mini {
+    width: 72px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--warna-garis);
+    display: block;
+}
+
+.foto-kosong {
+    width: 72px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6;
+    color: var(--warna-redup);
+    font-size: .7rem;
+    border-radius: 4px;
+    border: 1px dashed var(--warna-garis);
+}
+
+.foto-sedang {
+    max-width: 240px;
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--warna-garis);
+    display: block;
+    margin-bottom: .4rem;
+}
+
+/* ---------- Lencana status (dipakai juga di Fase 3 dan 6) ---------- */
+.lencana {
+    display: inline-block;
+    padding: .1rem .6rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lencana-hijau {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.lencana-biru {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.lencana-kuning {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.lencana-merah {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.lencana-ungu {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.lencana-abu {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+/* ---------- Dashboard ---------- */
+.kotak-ringkas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+    margin: 1rem 0;
+}
+
+.kotak {
+    display: flex;
+    flex-direction: column;
+    background: var(--warna-kartu);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--jari-jari);
+    padding: 1rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+a.kotak:hover {
+    border-color: var(--warna-utama);
+}
+
+.kotak .angka {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--warna-utama);
+    line-height: 1.1;
+}
+
+/* ---------- Filter, rincian, peta kursi (Fase 3) ---------- */
+.baris-filter {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .5rem 1rem;
+    align-items: end;
+}
+
+.baris-filter label {
+    margin: 0 0 .25rem;
+}
+
+input[type=date],
+input[type=time] {
+    width: 100%;
+    padding: .55rem .7rem;
+    font: inherit;
+    border: 1px solid var(--warna-garis);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.rincian {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: .35rem 1rem;
+    margin: 0 0 .5rem;
+}
+
+.rincian dt {
+    color: var(--warna-redup);
+}
+
+.rincian dd {
+    margin: 0;
+}
+
+.peta-kursi {
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.peta-depan {
+    text-align: center;
+    font-size: .8rem;
+    color: var(--warna-redup);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-bottom: 2px dashed var(--warna-garis);
+    padding-bottom: .4rem;
+    margin-bottom: .6rem;
+}
+
+.peta-baris {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin-bottom: .5rem;
+}
+
+.kursi {
+    flex: 0 1 100px;
+    min-width: 0;
+    text-align: center;
+    padding: .45rem .25rem;
+    border-radius: 8px;
+    border: 2px solid;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.kursi small {
+    font-size: .72rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kursi-tersedia {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.kursi-terisi {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+/* ---------- Halaman login ---------- */
+.halaman-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.kartu-login {
+    width: 100%;
+    max-width: 380px;
+    background: var(--warna-kartu);
+    border: 1px solid var(--warna-garis);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.kartu-login h1 {
+    margin-bottom: .25rem;
+}
+
+.kartu-login h1 span {
+    font-weight: 400;
+    color: var(--warna-redup);
+}
+
+.kartu-login label {
+    display: block;
+    font-weight: 600;
+    margin: .9rem 0 .25rem;
+}
+
+/* ---------- Layar lebih lebar ---------- */
+@media (min-width: 700px) {
+    .kotak-ringkas {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .baris-filter {
+        grid-template-columns: 1fr 1fr auto;
+    }
+
+    .baris-dua {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+}
