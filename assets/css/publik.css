@@ -1,0 +1,146 @@
+/* ============================================================
+   Kawi Travel Lite - gaya halaman publik
+   Mulai dari layar 360 px (ponsel), melebar lewat @media di bawah.
+   Warna diatur di :root.
+   ============================================================ */
+
+:root {
+    --utama: #0f766e;
+    --utama-gelap: #115e59;
+    --wa: #16a34a;
+    --wa-gelap: #15803d;
+    --latar: #f8fafc;
+    --kartu: #ffffff;
+    --garis: #d9dee5;
+    --teks: #0f172a;
+    --redup: #64748b;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0; background: var(--latar); color: var(--teks);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px; line-height: 1.5;
+}
+h1 { font-size: 1.5rem; margin: .5rem 0 .25rem; }
+h2 { font-size: 1.15rem; margin: 1.25rem 0 .4rem; }
+a { color: var(--utama); }
+img { max-width: 100%; }
+.teks-redup, .catatan { color: var(--redup); }
+.catatan { font-size: .85rem; }
+
+/* ---------- Kepala ---------- */
+.kepala { background: var(--utama); color: #fff; }
+.kepala-isi { max-width: 960px; margin: 0 auto; padding: .7rem 1rem .4rem; }
+.logo { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.menu-publik { display: flex; gap: .25rem; flex-wrap: wrap; margin-top: .4rem; }
+.menu-publik a {
+    color: #fff; text-decoration: none; padding: .3rem .8rem; border-radius: 999px; font-size: .95rem;
+}
+.menu-publik a:hover { background: rgba(255,255,255,.18); }
+.menu-publik a.aktif { background: #fff; color: var(--utama); font-weight: 600; }
+
+.konten { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.kaki { text-align: center; padding: 1.5rem 1rem 2rem; color: var(--redup); font-size: .9rem; }
+.kaki p { margin: .4rem 0; }
+
+/* ---------- Tombol ---------- */
+.tombol {
+    display: inline-block; padding: .6rem 1.1rem; font: inherit; font-weight: 600; text-align: center;
+    color: #fff; background: var(--utama); border: 1px solid var(--utama);
+    border-radius: 8px; cursor: pointer; text-decoration: none;
+}
+.tombol:hover { background: var(--utama-gelap); }
+.tombol-abu { background: #fff; color: var(--teks); border-color: var(--garis); }
+.tombol-abu:hover { background: #f1f5f9; }
+.tombol-wa { background: var(--wa); border-color: var(--wa); }
+.tombol-wa:hover { background: var(--wa-gelap); }
+.tombol-lebar { display: block; width: 100%; }
+
+/* ---------- Filter ---------- */
+.filter {
+    display: grid; grid-template-columns: 1fr; gap: .6rem; margin: 1rem 0;
+    background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius); padding: .9rem;
+}
+.filter label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .2rem; }
+.filter select, .filter input[type=date] {
+    width: 100%; padding: .55rem .6rem; font: inherit;
+    border: 1px solid var(--garis); border-radius: 8px; background: #fff;
+}
+.filter-tombol { display: flex; gap: .5rem; align-items: end; }
+
+/* ---------- Daftar jadwal ---------- */
+.daftar-jadwal, .daftar-rute { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.kartu-jadwal, .kartu-rute {
+    background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius); overflow: hidden;
+}
+.foto-jadwal { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e5e7eb; }
+.isi-jadwal, .kartu-rute { padding: .9rem 1rem 1rem; }
+.kartu-jadwal h2, .kartu-rute h2 { margin: 0 0 .3rem; }
+.isi-jadwal p { margin: .25rem 0; }
+.waktu { font-weight: 600; }
+.harga { font-size: 1.2rem; font-weight: 700; color: var(--utama); }
+.harga small { font-weight: 400; color: var(--redup); }
+
+.lencana { display: inline-block; padding: .1rem .65rem; border-radius: 999px; font-size: .82rem; font-weight: 600; }
+.lencana-hijau { background: #dcfce7; color: #166534; }
+.lencana-merah { background: #fee2e2; color: #991b1b; }
+
+.kosong {
+    text-align: center; background: var(--kartu); border: 1px dashed var(--garis);
+    border-radius: var(--radius); padding: 1.5rem 1rem; color: var(--redup);
+}
+.kosong p { margin: .3rem 0; }
+.pesan-galat { color: #991b1b; background: #fee2e2; border-radius: 8px; padding: .5rem .8rem; }
+
+/* ---------- Detail ---------- */
+.detail { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.foto-detail { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--garis); background: #e5e7eb; }
+.rincian { display: grid; grid-template-columns: 7rem 1fr; gap: .35rem .8rem; margin: 0 0 .75rem; }
+.rincian dt { color: var(--redup); }
+.rincian dd { margin: 0; }
+
+/* ---------- Pemilih kursi ---------- */
+.pemilih { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.peta, .ringkasan {
+    background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius); padding: 1rem;
+}
+.peta { max-width: 420px; width: 100%; margin: 0 auto; }
+.peta-depan {
+    text-align: center; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--redup); border-bottom: 2px dashed var(--garis); padding-bottom: .4rem; margin-bottom: .7rem;
+}
+.peta-baris { display: flex; justify-content: center; gap: .5rem; margin-bottom: .5rem; }
+.kursi-btn {
+    flex: 0 1 104px; min-height: 56px; padding: .4rem .25rem; font: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2;
+    background: #f0fdf4; color: #166534; border: 2px solid #86efac; border-radius: 10px;
+}
+.kursi-btn small { font-size: .72rem; }
+.kursi-btn:hover:not(:disabled) { border-color: #22c55e; }
+.kursi-btn.dipilih { background: var(--utama); border-color: var(--utama-gelap); color: #fff; }
+.kursi-btn.dipilih small { color: #ccfbf1; }
+.kursi-btn:disabled, .kursi-btn.terisi {
+    background: #fee2e2; border-color: #fca5a5; color: #991b1b; cursor: not-allowed; opacity: .85;
+}
+.kursi-btn:focus-visible { outline: 3px solid #0ea5e9; outline-offset: 2px; }
+
+.legenda { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: .8rem; font-size: .8rem; color: var(--redup); }
+.kotak-legenda { display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; vertical-align: -2px; border: 2px solid; }
+.kotak-legenda.tersedia { background: #f0fdf4; border-color: #86efac; }
+.kotak-legenda.dipilih  { background: var(--utama); border-color: var(--utama-gelap); }
+.kotak-legenda.terisi   { background: #fee2e2; border-color: #fca5a5; }
+
+.ringkasan p { margin: .3rem 0; }
+.ringkasan .tombol-lebar { margin-top: .8rem; }
+
+/* ---------- Layar lebih lebar ---------- */
+@media (min-width: 700px) {
+    .filter { grid-template-columns: 1fr 1fr 1fr auto; align-items: end; }
+    .daftar-jadwal, .daftar-rute { grid-template-columns: 1fr 1fr; }
+    .detail { grid-template-columns: 1fr 1fr; align-items: start; }
+    .pemilih { grid-template-columns: 1fr 1fr; align-items: start; }
+    .peta { margin: 0; }
+}

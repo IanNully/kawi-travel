@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Foto mobil belum tersedia">
+  <rect width="320" height="200" fill="#e5e7eb"/>
+  <g fill="#9ca3af">
+    <path d="M60 118l18-38a14 14 0 0 1 13-8h138a14 14 0 0 1 13 8l18 38c9 2 16 10 16 19v13a8 8 0 0 1-8 8h-12a24 24 0 0 1-48 0H112a24 24 0 0 1-48 0H52a8 8 0 0 1-8-8v-13c0-9 7-17 16-19z"/>
+  </g>
+  <g fill="#e5e7eb">
+    <path d="M92 82h56v32H78zM160 82h68l14 32h-82z"/>
+  </g>
+  <g fill="#6b7280"><circle cx="88" cy="158" r="17"/><circle cx="232" cy="158" r="17"/></g>
+  <g fill="#e5e7eb"><circle cx="88" cy="158" r="7"/><circle cx="232" cy="158" r="7"/></g>
+  <text x="160" y="42" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#6b7280">Foto belum tersedia</text>
+</svg>

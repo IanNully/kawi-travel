@@ -15,4 +15,5 @@ $daftarMenu = [
     <?php foreach ($daftarMenu as $kunci => [$label, $path]): ?>
         <a href="<?= e(url($path)) ?>"<?= ($menuAktif ?? '') === $kunci ? ' class="aktif" aria-current="page"' : '' ?>><?= e($label) ?></a>
     <?php endforeach; ?>
+    <a href="<?= e(url('public/index.php')) ?>" target="_blank" rel="noopener">Lihat Situs &#8599;</a>
 </nav>

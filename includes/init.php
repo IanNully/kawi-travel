@@ -21,6 +21,8 @@ require_once __DIR__ . '/status.php';
 require_once __DIR__ . '/mobil.php';
 require_once __DIR__ . '/kursi.php';
 require_once __DIR__ . '/perjalanan.php';
+require_once __DIR__ . '/wa.php';
+require_once __DIR__ . '/publik.php';
 require_once __DIR__ . '/unggah.php';
 
 $app = require __DIR__ . '/../config/app.php';

@@ -38,7 +38,7 @@ function hpValid(string $hpNormalize): bool
 // Format angka jadi rupiah: 350000 -> 'Rp 350.000'
 function rupiah($angka): string
 {
-    return ' Rp ' . number_format((float) $angka, 0, ',', '.');
+    return 'Rp ' . number_format((float) $angka, 0, ',', '.');
 }
 
 /**
@@ -53,6 +53,25 @@ function parseUang(string $teks): ?float
         return NULL;
     }
     return (float) $teks;
+}
+
+/**
+ * Tanggal dalam Bahasa Indonesia: '2026-12-17' -> 'Kamis, 17 Desember 2026'
+ * (denganHari = false -> '17 Desember 2026').
+ * Ditulis manual karena format bawaan PHP memakai nama Inggris.
+ */
+function tanggalIndonesia(string $ymd, bool $denganHari = true): string
+{
+    $hari  = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+              'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    $d = DateTime::createFromFormat('Y-m-d', $ymd);
+    if (!$d) {
+        return $ymd;
+    }
+    $teks = $d->format('j') . ' ' . $bulan[(int) $d->format('n')] . ' ' . $d->format('Y');
+    return $denganHari ? $hari[(int) $d->format('w')] . ', ' . $teks : $teks;
 }
 
 /**

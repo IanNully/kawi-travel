@@ -7,8 +7,8 @@ return [
     'sesi_timeout' => 1800,
     'tata_letak_kursi' => [
         'depan'     => ['awalan' => 'D', 'jumlah' => 1],
-        'tengah'    => ['awalan' => 'T', 'jumlah' => 1],
-        'belakang'  => ['awalan' => 'B', 'jumlah' => 1],
+        'tengah'    => ['awalan' => 'T', 'jumlah' => 3],
+        'belakang'  => ['awalan' => 'B', 'jumlah' => 2],
     ],
 
     'unggah' => [
