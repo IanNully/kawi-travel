@@ -46,6 +46,70 @@ function lencanaStatusPerjalanan(string $status): string
     return lencana($info['label'], $info['warna']);
 }
 
+/**
+ * Status penumpang (Fase 6): PUSAT ATURAN. Lencana, tombol, validasi transisi,
+ * dan pemetaan kursi semuanya membaca larik ini (NFR-03, NFR-07).
+ *
+ *   label        : tulisan di lencana
+ *   warna        : kelas 'lencana-<warna>' di admin.css
+ *   kursi        : 'terisi' = kursi tetap dipegang penumpang; 'tersedia' = kursi dilepas
+ *   aksi         : tulisan tombol untuk MAJU ke status ini
+ *   maju         : status berikutnya pada alur normal (null = akhir)
+ *   tujuan       : SEMUA status yang boleh dituju dari sini (maju, koreksi mundur, batal)
+ *   wajib_alasan : true bila pindah KE status ini butuh alasan (Dibatalkan)
+ *
+ * Menambah status baru = tambah satu entri + sebut namanya di 'tujuan' status asalnya.
+ */
+function daftarStatusPenumpang(): array
+{
+    return [
+        'belum_siap' => [
+            'label' => 'Belum Siap', 'warna' => 'kuning', 'kursi' => 'terisi',
+            'aksi' => 'Kembalikan ke Belum Siap', 'maju' => 'siap_berangkat',
+            'tujuan' => ['siap_berangkat', 'dibatalkan'],
+        ],
+        'siap_berangkat' => [
+            'label' => 'Siap Berangkat', 'warna' => 'hijau', 'kursi' => 'terisi',
+            'aksi' => 'Tandai Siap Berangkat', 'maju' => 'sudah_dijemput',
+            'tujuan' => ['sudah_dijemput', 'belum_siap', 'dibatalkan'],
+        ],
+        'sudah_dijemput' => [
+            'label' => 'Sudah Dijemput', 'warna' => 'biru', 'kursi' => 'terisi',
+            'aksi' => 'Tandai Sudah Dijemput', 'maju' => 'dalam_perjalanan',
+            'tujuan' => ['dalam_perjalanan', 'siap_berangkat'],
+        ],
+        'dalam_perjalanan' => [
+            'label' => 'Dalam Perjalanan', 'warna' => 'ungu', 'kursi' => 'terisi',
+            'aksi' => 'Tandai Dalam Perjalanan', 'maju' => 'sampai_tujuan',
+            'tujuan' => ['sampai_tujuan', 'sudah_dijemput'],
+        ],
+        'sampai_tujuan' => [
+            'label' => 'Sampai Tujuan', 'warna' => 'hijautua', 'kursi' => 'terisi',
+            'aksi' => 'Tandai Sampai Tujuan', 'maju' => null,
+            'tujuan' => [],
+        ],
+        'dibatalkan' => [
+            'label' => 'Dibatalkan', 'warna' => 'merah', 'kursi' => 'tersedia',
+            'aksi' => 'Batalkan', 'maju' => null, 'wajib_alasan' => true,
+            'tujuan' => [],
+        ],
+    ];
+}
+
+/** Status akhir = tidak punya tujuan lagi (Sampai Tujuan, Dibatalkan). */
+function statusPenumpangAkhir(string $status): bool
+{
+    $daftar = daftarStatusPenumpang();
+    return isset($daftar[$status]) && $daftar[$status]['tujuan'] === [];
+}
+
+/** Lencana untuk nilai status_penumpang dari database. */
+function lencanaStatusPenumpang(string $status): string
+{
+    $info = daftarStatusPenumpang()[$status] ?? ['label' => $status, 'warna' => 'abu'];
+    return lencana($info['label'], $info['warna']);
+}
+
 /** Cetak lencana HTML (sudah di-escape): lencana('Tanpa Trip', 'hijau') */
 function lencana(string $label, string $warna): string
 {

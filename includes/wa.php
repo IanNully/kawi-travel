@@ -37,6 +37,21 @@ function buatLinkWa(string $hp, string $pesan): string
 }
 
 /**
+ * Alihkan browser ke tautan WhatsApp (alamat LUAR situs), lalu hentikan skrip.
+ * Hanya alamat wa.me yang diterima, supaya fungsi ini tidak bisa disalahgunakan
+ * menjadi pengalih ke situs sembarangan (open redirect).
+ */
+function alihkanKeWa(string $link): void
+{
+    if (!str_starts_with($link, 'https://wa.me/')) {
+        http_response_code(400);
+        exit('Tautan tidak valid.');
+    }
+    header('Location: ' . $link);
+    exit;
+}
+
+/**
  * Isi awal pesan T1 untuk halaman detail, sebelum pelanggan memilih kursi.
  * Dipakai sebagai nilai awal tombol (juga bila JavaScript mati). Aturan teksnya
  * HARUS sama dengan fungsi buatPesan() di assets/js/pemilih-kursi.js.
