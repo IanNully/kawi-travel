@@ -95,6 +95,41 @@ function opsiFilterPublik(PDO $pdo): array
     return $hasil;
 }
 
+// ------------------------------------------------------------
+// Travel Carter (Fase 5)
+// ------------------------------------------------------------
+
+/**
+ * Mobil yang boleh tampil di halaman Carter: status_mobil = 'tanpa_trip'
+ * (tidak punya perjalanan aktif dan bukan maintenance). Status itu dihitung
+ * otomatis oleh perbaruiStatusMobil(), jadi di sini cukup membaca kolomnya.
+ *
+ * $lokasi = '' berarti semua kota. Satu query melayani dua keadaan:
+ * kondisi (? = '' OR lokasi_mobil = ?) otomatis benar bila filter kosong.
+ */
+function mobilCarter(PDO $pdo, string $lokasi = ''): array
+{
+    $st = $pdo->prepare(
+        "SELECT * FROM mobil
+          WHERE status_mobil = 'tanpa_trip'
+            AND (? = '' OR lokasi_mobil = ?)
+          ORDER BY lokasi_mobil, nama_mobil"
+    );
+    $st->execute([$lokasi, $lokasi]);
+    return $st->fetchAll();
+}
+
+/** Pilihan kota untuk filter: hanya kota yang memang punya mobil kosong. */
+function opsiLokasiCarter(PDO $pdo): array
+{
+    $st = $pdo->query(
+        "SELECT DISTINCT lokasi_mobil FROM mobil
+          WHERE status_mobil = 'tanpa_trip'
+          ORDER BY lokasi_mobil"
+    );
+    return $st->fetchAll(PDO::FETCH_COLUMN);
+}
+
 /** Alamat gambar mobil: foto unggahan, atau gambar pengganti bila belum ada. */
 function urlFotoMobil(?string $foto): string
 {

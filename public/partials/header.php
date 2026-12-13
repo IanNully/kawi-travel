@@ -20,6 +20,7 @@ $waAdmin        = ambilPengaturan($pdo, 'wa_admin', '');
 // Menambah halaman publik = tambah satu baris. (Fase 5 menambahkan 'carter'.)
 $menuPublik = [
     'jadwal' => ['Travel Reguler', 'public/index.php'],
+    'carter' => ['Travel Carter',  'public/carter.php'],
     'rute'   => ['Rute & Tarif',   'public/rute.php'],
 ];
 ?>

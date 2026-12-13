@@ -136,9 +136,14 @@ img { max-width: 100%; }
 .ringkasan p { margin: .3rem 0; }
 .ringkasan .tombol-lebar { margin-top: .8rem; }
 
+/* ---------- Travel Carter ---------- */
+.filter-carter { grid-template-columns: 1fr; }
+.isi-jadwal .tombol-lebar { margin-top: .6rem; }
+
 /* ---------- Layar lebih lebar ---------- */
 @media (min-width: 700px) {
     .filter { grid-template-columns: 1fr 1fr 1fr auto; align-items: end; }
+    .filter-carter { grid-template-columns: minmax(0, 18rem) auto; }
     .daftar-jadwal, .daftar-rute { grid-template-columns: 1fr 1fr; }
     .detail { grid-template-columns: 1fr 1fr; align-items: start; }
     .pemilih { grid-template-columns: 1fr 1fr; align-items: start; }
