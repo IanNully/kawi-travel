@@ -121,7 +121,7 @@ require __DIR__ . '/partials/header.php';
 
         <?php if ($waAdmin !== ''): ?>
             <a id="tombol-wa" class="tombol tombol-wa tombol-lebar" href="<?= e($linkAwal) ?>" target="_blank" rel="noopener">
-                Hubungi Admin via WhatsApp</a>
+                Hubungi Admin via WhatsApp Dengan Detail Pemesanan</a>
         <?php else: ?>
             <p class="pesan-galat">Nomor WhatsApp admin belum diatur.</p>
         <?php endif; ?>

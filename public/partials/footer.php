@@ -7,6 +7,7 @@
               target="_blank" rel="noopener">Hubungi Admin via WhatsApp</a></p>
     <?php endif; ?>
     <p class="catatan">Pemesanan dikonfirmasi admin lewat WhatsApp. Pembayaran dilakukan di luar situs ini.</p>
+    <a href="<?= e(url('admin/login.php')) ?>" target="_blank" rel="noopener">Masuk Halaman Admin &#8599;</a>
 </footer>
 </body>
 </html>

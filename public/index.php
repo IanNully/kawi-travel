@@ -69,7 +69,7 @@ require __DIR__ . '/partials/header.php';
 <?php foreach ($jadwal as $j): ?>
     <?php $penuh = (int) $j['sisa_kursi'] === 0; ?>
     <article class="kartu-jadwal">
-        <img class="foto-jadwal" src="<?= e(urlFotoMobil($j['foto'])) ?>" alt="Foto <?= e($j['nama_mobil']) ?>" loading="lazy">
+        <!-- <img class="foto-jadwal" src="<?= e(urlFotoMobil($j['foto'])) ?>" alt="Foto <?= e($j['nama_mobil']) ?>" loading="lazy"> -->
         <div class="isi-jadwal">
             <h2><?= e($j['asal']) ?> &rarr; <?= e($j['tujuan']) ?></h2>
             <p class="waktu"><?= e(tanggalIndonesia($j['tanggal'])) ?> &middot; pukul <?= e(substr($j['jam'], 0, 5)) ?> WITA</p>
