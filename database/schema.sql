@@ -1,6 +1,7 @@
 -- ============================================================
 -- Kawi Travel - Skema Database (7 tabel inti)
 -- Engine: InnoDB
+-- Gunakan db_kawi_travel.sql Untuk mengimport database dengan data dummy
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS kawi_travel
