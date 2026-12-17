@@ -1,0 +1,4 @@
+Passwood admin:
+
+user     : admin
+password : admin123

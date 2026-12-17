@@ -5,6 +5,7 @@ wajibLogin();
 // ---------- Filter (form method GET: nilainya ikut di alamat, jadi bisa di-bookmark) ----------
 $fTanggal = trim($_GET['tanggal'] ?? '');
 $fStatus  = trim($_GET['status'] ?? '');
+$fId  = trim($_GET['id_rute'] ?? '');
 $daftarStatus = daftarStatusPerjalanan();
 
 // Query dibangun dari potongan kondisi; nilainya SELALU lewat placeholder (?), tidak disambung ke SQL.
@@ -21,6 +22,12 @@ if ($fStatus !== '' && isset($daftarStatus[$fStatus])) {
     $param[]   = $fStatus;
 } else {
     $fStatus = '';
+}    
+if ($fId !== '' && $fId) {
+    $kondisi[] = 'p.id_rute = ?';
+    $param[]   = $fId;
+} else {
+    $fId = '';
 }
 $where = $kondisi ? 'WHERE ' . implode(' AND ', $kondisi) : '';
 
@@ -49,6 +56,10 @@ require __DIR__ . '/../partials/header.php';
 </div>
 
 <form method="get" class="kartu baris-filter">
+    <!-- <div>
+        <label for="id_rute">Id Rute</label>
+        <input type="number" id="id_rute" name="id_rute" value="<?= e($fId) ?>">
+    </div> -->
     <div>
         <label for="tanggal">Tanggal</label>
         <input type="date" id="tanggal" name="tanggal" value="<?= e($fTanggal) ?>">
@@ -64,7 +75,7 @@ require __DIR__ . '/../partials/header.php';
     </div>
     <div class="aksi">
         <button type="submit" class="tombol">Terapkan</button>
-        <a class="tombol tombol-abu" href="<?= e(url('admin/perjalanan/index.php')) ?>">Reset</a>
+        <a class="tombol tombol-abu" href="<?= e(url('/admin/perjalanan/index.php')) ?>">Reset</a>
     </div>
 </form>
 

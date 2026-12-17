@@ -22,6 +22,14 @@ $terdekat = $pdo->query(
       LIMIT 5"
 )->fetchAll();
 
+$perjalananperrute = $pdo->query(
+    "SELECT p.id_rute, r.asal, r.tujuan, r.tarif_kursi,
+     COUNT(r.id_rute) AS jumlah
+     FROM rute r 
+     LEFT JOIN perjalanan p ON p.id_rute = r.id_rute
+     GROUP BY r.id_rute"
+)->fetchAll();
+
 $judulHalaman = 'Dashboard';
 $menuAktif    = 'dashboard';
 require __DIR__ . '/partials/header.php';
@@ -59,6 +67,27 @@ require __DIR__ . '/partials/header.php';
                 <td><?= e($t['nama_mobil']) ?></td>
                 <td><?= lencanaStatusPerjalanan($t['status_perjalanan']) ?></td>
                 <td><a class="tombol tombol-kecil" href="<?= e(url('admin/perjalanan/detail.php?id=' . (int) $t['id_perjalanan'])) ?>">Detail</a></td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (!$terdekat): ?>
+            <tr><td colspan="6" class="kosong">Belum ada perjalanan aktif.</td></tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+
+<h2>Perjalanan Per Rute</h2>
+<div class="bungkus-tabel">
+    <table>
+        <thead><tr><th>ID</th><th>Perjalanan</th><th>Tarif Kursi</th><th>Jumlah</th><th></th></tr></thead>
+        <tbody>
+        <?php foreach ($perjalananperrute as $pr): ?>
+            <tr>
+                <td><?= e($pr['id_rute']) ?></td>
+                <td><?= e($pr['asal']) ?> &rarr; <?= e($pr['tujuan']) ?></td>
+                <td><?= e(rupiah($pr['tarif_kursi'])) ?></td>
+                <td><?= e($pr['jumlah']) ?></td>
+                <td><a class="tombol tombol-kecil" href="<?= e(url('admin/perjalanan/index.php?' . http_build_query(['id_rute' => $pr['id_rute']]))) ?>">Lihat jadwal</a></td> 
             </tr>
         <?php endforeach; ?>
         <?php if (!$terdekat): ?>
