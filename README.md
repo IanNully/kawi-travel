@@ -1,4 +1,4 @@
-Password admin:
+##Password admin:
 
 user     : admin
 password : admin123
@@ -13,4 +13,5 @@ Kumpulkan kembali
 Sebuah File ZIP yang isinya Seluruh Folder dan file2 didalamnya
 Sebuah File Datbatase SQL yang juga disertakan didalami zip di atas
 
-BArang per kategori => Perjalanan Per kategori Ada di halaman admin
+##Barang per kategori => Perjalanan Per Rute Ada di halaman admin
+##Menampilkan jumlah Perjalanan Di setiap Rute
